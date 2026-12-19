@@ -8,6 +8,31 @@ Minimal. Verifiable. System-independent.
 
 ---
 
+## Ethereum standard: ERC-8281
+
+The Ethereum binding of OCP is published as **ERC-8281**, a draft Ethereum standard, merged into the official ERCs repository on December 1, 2026.
+
+- Standard: https://eips.ethereum.org/EIPS/eip-8281
+- Discussion: https://ethereum-magicians.org/t/erc-8281-observation-commitment-protocol-ocp/28399
+- Reference contract, verifier and 34 conformance vectors: https://github.com/ethereum/ERCs/tree/master/assets/erc-8281
+
+OCP is the chain-agnostic protocol. ERC-8281 defines how it works on Ethereum and other EVM chains: `record(bytes32)`, the `Recorded(bytes32,address)` event, the proof envelope and the verification rule.
+
+### Deployments
+
+| Network | Chain ID | Address | Notes |
+|---|---|---|---|
+| Ethereum mainnet | 1 | `0x7186599d6Eb50905ecd34346e705E4C93871143b` | |
+| Arbitrum One | 42161 | `0x65884e7db1E57cA2AEf0d66eFcff9c738684B02a` | |
+| Base Sepolia (testnet) | 84532 | `0x0963Fd33DF80c94360F2DC22e5c09517AeE7ED5c` | Usage record. Emits `Recorded`. Does not answer ERC-165. |
+| Base Sepolia (testnet) | 84532 | `0xf29588e8dCCf6fD54857B49512c2Bd6EBA7Be641` | The merged ERC-8281 contract, source verified. Answers ERC-165. |
+
+### ocp-verify and the standard
+
+The `ocp-verify` package implements OCP and includes features that ERC-8281 does not define, such as extraction profiles, revocation and temporal bounds. For conformance with the ERC itself, use the reference `verify.mjs` and the test vectors in the ERC's assets, linked above.
+
+---
+
 ## ⚡ 30-Second Demo (start here)
 
 ```bash
